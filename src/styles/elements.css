@@ -135,6 +135,19 @@ header.header { border-bottom: 2px solid var(--sl-color-accent); }
 }
 .sl-markdown-content img[alt='icon-xl'] { height: 1.9em; }
 
+/* Keyboard keys (<kbd>Ctrl</kbd> + <kbd>C</kbd>): Starlight does not style them in content */
+.sl-markdown-content kbd {
+  font-family: var(--sl-font-mono);
+  font-size: 0.85em;
+  padding: 0.05em 0.45em;
+  border: 1px solid var(--sl-color-gray-5);
+  border-bottom-width: 2px;
+  border-radius: 0.3em;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  white-space: nowrap;
+}
+
 /* Status badges in text: aligned same as icons*/
 .sl-markdown-content .sl-badge { vertical-align: middle; }
 

@@ -1,5 +1,5 @@
-# Pulish the doc on Giuthub Pages at each push on main
-name: Deploy documentazione
+# Publishes the docs on GitHub Pages at each push on main.
+name: Deploy docs
 
 on:
   push:
@@ -20,7 +20,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: withastro/action@v5   # install dependancies, does build and prepares for the upload on Pages
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3   # packs dist/ for Pages
+        with:
+          path: dist
 
   deploy:
     needs: build
