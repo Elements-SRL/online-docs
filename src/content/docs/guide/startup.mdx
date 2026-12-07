@@ -1,0 +1,56 @@
+---
+title: "Startup"
+description: "In order to start the program, double click on ECMR.exe. When the program is running, the splash screen opens: the window shows the app version [0.33.0 in th…"
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+
+1. Double click `EMCR.exe`. The splash screen opens, showing the app version *\[0.33.0 in this case\]* and a status message.
+
+   ![](../../../assets/guide/image4.png)
+
+   <p class="figure-caption">Figure 1— Welcome screen – no device connected.</p>
+
+   The program can be started *even if there is no device connected*: in that case it waits for a device to be found. The *USB* port is checked periodically, so it might take a few seconds to recognize the device.
+
+2. When a *recognized* device is attached, the ***device selection form*** appears. Next to the application name you can now find the *communication library version \[commlib 0.50.0\]*: it is useful to know when reporting an issue.
+
+   ![Device selection](../../../assets/guide/image5.png)
+
+   <p class="figure-caption">Figure 2— Device selection.</p>
+
+3. Press ***Connect***. The connection might take several seconds; when it succeeds, the [main window](/guide/application-panel/) opens.
+
+</Steps>
+
+If the device is not listed, or the connection fails, see the sections below.
+
+## Connection errors
+
+The Connection phase might be unsuccessful for different reasons – mostly due to inappropriate device physical connection; make sure that the *USB* connection is fine; check the cable and device power supply. Usually if this is the case, the device is not listed.
+
+In case the device is connected, with the appropriate cable and correctly turned on, please refer to our *[Installation Quick Guide](https://elements-ic.com/wp-content/uploads/2024/05/EMCR-Quick-guide-Installation.pdf) – Troubleshooting section.*
+
+In some other cases, we are going to see, there might be a *driver problem.*
+
+![Connection errors](../../../assets/guide/image6.png)
+
+<p class="figure-caption">Figure 3— Connection error.</p>
+
+In case the device is *listed* but when *connecting* the application shows an error, it means the device have encountered and error. Check the connection and try again.
+
+## Driver errors
+
+Anther situation you might encounter is the ***missing driver:*** the application cannot connect to the device since the former needs appropriate drivers that are either not found or not installed.
+
+The message informs you about the specific driver required to be installed together with a procedure/link to address the resolution.
+
+Please follow the instructions for driver installation *–* as described in the *[Installation Quick Guide](https://elements-ic.com/wp-content/uploads/2024/05/EMCR-Quick-guide-Installation.pdf).* Note that different devices require vendor specific drivers to be installed. The error message specifies which package is missing.
+
+![Driver errors](../../../assets/guide/image7.png)
+
+<p class="figure-caption">Figure 4— Missing driver error.</p>

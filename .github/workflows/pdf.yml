@@ -1,0 +1,60 @@
+# Converts the static site to PDF.
+# - Manual start (tab Actions -> "Generate PDF" -> Run workflow): the PDF is downloadable
+#   from the run page, section "Artifacts".
+# - Automatic start on push of a "v*" tag (e.g. v4.2.0): the PDF is also attached
+#   to the GitHub Release with the same name as the tag (created if missing).
+name: Generate PDF
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+# Default for every job: read only. Only the "release" job gets write access.
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false   # the token is not left on disk for the next steps
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium   # downloads Chromium on the runner (this job only)
+      - run: npm run build
+      - run: npm run pdf -- EMCR-User-Guide.pdf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EMCR-User-Guide
+          path: EMCR-User-Guide.pdf
+          if-no-files-found: error
+
+  release:
+    # only for tags, after the PDF has been built
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: pdf
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # needed to create the Release and attach the file
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: EMCR-User-Guide
+      # GitHub CLI (preinstalled on the runner) instead of a third-party action
+      - name: Attach PDF to the Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" EMCR-User-Guide.pdf --clobber
+          else
+            gh release create "$TAG" EMCR-User-Guide.pdf --title "$TAG" --generate-notes
+          fi

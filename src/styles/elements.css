@@ -1,0 +1,154 @@
+/* =========================================================
+   Elements theme for Starlight.
+   Palette is mapped on top of Starlight tokens.
+   (accent, blue, orange, red, green): Aside, Badge, Card ecc.
+   ========================================================= */
+
+:root {
+  /* Palette Elements (from word template - 2026) */
+  --el-green: #124522;
+  --el-green-light: #e8f2e8;
+  --el-text: #272727;
+  --el-info: #0050e6;
+  --el-warn: #c45000;
+  --el-error: #b40000;
+
+  /* Carlito is the free Calibri */
+  --sl-font: Calibri, Carlito, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --sl-text-base: 1.0625rem;
+  --sl-nav-height: 4.25rem;
+}
+
+/* ---------- DARK MODE (default Starlight on :root) ----------
+   -low = background, base = border, -high = text/title */
+:root {
+  --sl-color-accent-low: #10301b;
+  --sl-color-accent: #3f9a5c;
+  --sl-color-accent-high: #cfe8d5;
+  --sl-color-text-accent: #8fd1a3;
+
+  --sl-color-green-low: #10301b;
+  --sl-color-green: #3f9a5c;
+  --sl-color-green-high: #cfe8d5;
+
+  --sl-color-blue-low: #0f2347;
+  --sl-color-blue: #4d8dff;
+  --sl-color-blue-high: #cfe0ff;
+
+  --sl-color-orange-low: #2a1a0e;
+  --sl-color-orange: #f08a3c;
+  --sl-color-orange-high: #f8d2b0;
+
+  --sl-color-red-low: #300d0d;
+  --sl-color-red: #f05a5a;
+  --sl-color-red-high: #fbcaca;
+}
+
+/* ---------- LIGHT MODE ----------
+   -low = light background, base = border, -high = text and bg of badges */
+:root[data-theme='light'] {
+  --sl-color-accent-low: var(--el-green-light);
+  --sl-color-accent: var(--el-green);
+  --sl-color-accent-high: #0b2e17;
+  --sl-color-white: var(--el-text);
+  --sl-color-text-accent: var(--el-green);
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #f7faf7;
+  --sl-color-hairline-shade: #d5e3d7;
+
+  --sl-color-green-low: var(--el-green-light);
+  --sl-color-green: #2e7d46;
+  --sl-color-green-high: var(--el-green);
+
+  --sl-color-blue-low: #e6eefc;
+  --sl-color-blue: var(--el-info);
+  --sl-color-blue-high: #003da8;
+
+  --sl-color-orange-low: #fdf1e8;
+  --sl-color-orange: var(--el-warn);
+  --sl-color-orange-high: #9a3f00;
+
+  --sl-color-red-low: #fbeaea;
+  --sl-color-red: var(--el-error);
+  --sl-color-red-high: #8c0000;
+}
+
+/* ---------- Headingds and titles ---------- */
+header.header { border-bottom: 2px solid var(--sl-color-accent); }
+.site-title img { height: 2.4rem; width: auto; }
+.site-title span { font-weight: 600; color: var(--sl-color-text-accent); }
+
+.content-panel h1#_top {
+  color: var(--sl-color-text-accent);
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--sl-color-accent);
+}
+.sl-markdown-content :is(h2, h3, h4) { color: var(--sl-color-text-accent); }
+.sl-markdown-content h2 { font-size: 1.6rem; margin-top: 2.2rem; }
+.sl-markdown-content h3 { font-size: 1.25rem; }
+.hero h1 { color: var(--sl-color-text-accent); }
+
+/* Tables: green header, alternate rows */
+.sl-markdown-content table { border-collapse: collapse; }
+.sl-markdown-content th {
+  background: var(--sl-color-accent);
+  color: #fff;
+  border-color: var(--sl-color-accent);
+}
+.sl-markdown-content tr:nth-child(even) td { background: var(--sl-color-accent-low); }
+
+/* Sidebar: strong green for active item */
+.sidebar-content a[aria-current='page'] {
+  background-color: var(--sl-color-accent);
+  color: #fff;
+}
+
+/* ---------- Exceptions (do not covered by Startlight default components) ---------- */
+
+/* Figures alt text - "Figure N — ..." */
+.sl-markdown-content .figure-caption {
+  margin-top: 0.4rem;
+  font-size: var(--sl-text-sm);
+  font-style: italic;
+  color: var(--sl-color-gray-3);
+  text-align: center;
+}
+
+/* Ceneterd screenshots */
+.sl-markdown-content p > img:only-child { margin-inline: auto; display: block; }
+
+/* Videos (e.g. rectangular zoom): same layout as screenshots */
+.sl-markdown-content video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Text with icons: alt="icon" (small) o alt="icon-xl" (buttons size) */
+.sl-markdown-content img:is([alt='icon'], [alt='icon-xl']) {
+  display: inline;
+  height: 1.3em;
+  width: auto;
+  vertical-align: middle;
+  margin: 0 0.15em;
+}
+.sl-markdown-content img[alt='icon-xl'] { height: 1.9em; }
+
+/* Status badges in text: aligned same as icons*/
+.sl-markdown-content .sl-badge { vertical-align: middle; }
+
+@media print {
+  header.header { border-bottom-color: var(--el-green); }
+}
+
+/* Badge "O" (channel input): Sarlight do not have a gray badge by default */
+.sl-markdown-content .sl-badge.badge-neutral {
+  --sl-color-bg-badge: #4a5058;
+  --sl-color-border-badge: #4a5058;
+  --sl-color-text-badge: #fff;
+}
+:root:not([data-theme='light']) .sl-markdown-content .sl-badge.badge-neutral {
+  --sl-color-bg-badge: #2b2f34;
+  --sl-color-border-badge: #9aa1aa;
+}

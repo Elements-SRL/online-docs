@@ -1,0 +1,306 @@
+---
+title: "Dockable widgets"
+description: "The software makes a great use of dockable widgets. Such widgets can be displayed, closed, moved around or embedded in one of the borders of the Graphical us…"
+sidebar:
+  order: 5
+---
+
+import { Badge, Steps } from '@astrojs/starlight/components';
+
+The software makes a great use of dockable widgets. Such widgets can be displayed, closed, moved around or embedded in one of the borders of the Graphical user interface.
+
+![](../../../assets/guide/image9.png)
+
+<p class="figure-caption">Figure 19— View menu</p>
+
+They can be enabled or disabled by using the **view** menu in the upper left corner.
+
+## Rearrange floating widgets
+
+![Rearrange floating widgets](../../../assets/guide/image27.png)
+
+<p class="figure-caption">Figure 20— Rearranged windows</p>
+
+This functionality helps in retrieving floating widgets that may have gone partially out of the screen and cannot be dragged manually. By clicking, all floating widgets are sorted near the upper left corner of the main interface.
+
+## Connection
+
+![Connection](../../../assets/guide/image28.png)
+
+<p class="figure-caption">Figure 21— Device connection panel</p>
+
+The connection widget will show the serial number of the connected device, together with an estimation of the sampling rate measured as **Samples per second**. In this case, for demonstration, you can see a demo device.
+
+## Protocols
+
+![Protocols](../../../assets/guide/image29.png)
+
+<p class="figure-caption">Figure 22—Protocols – Acquisition/Estimate</p>
+
+A guide completely dedicated to protocols can be found on Elements’ website: [https://elements-ic.com/emcr/#howto](https://elements-ic.com/emcr/#howto).
+
+### Protocols that perform Analyses
+
+By clicking the segmented button ***ESTIMATE***, it is possible to access the **Protocol based analyses**, i.e. a new list of predefined protocols that perform an online analysis when started. This feature is further discussed in the Online Analyses guide: [https://elements-ic.com/emcr/#howto](https://elements-ic.com/emcr/#howto).
+
+The results of the protocol-based analyses will be available in the [**Measurements overview Widget**](/guide/dockable-widgets/#measurements-overview).
+
+## Channels overview
+
+![Channels overview](../../../assets/guide/image30.png)
+
+<p class="figure-caption">Figure 23— Channels Overview – adaptation to number of channels</p>
+
+The **Channels overview** is designed to provide an overview of all the channels of a device.
+
+In this plot only current values are drawn with a very low resolution, in order to reduce the computational requirements for updating this plot.
+
+It provides the capability perform the ***channel selection***: a channel can either be **SELECTED** or **NOT SELECTED**. A selected channel will be *highlighted* and surrounded with a blue border. In the figures above, only the channel *1* is selected.
+
+This widget shows as many channels as the device has. The disposition on the widget follow the *physical* hardware disposition. As you can see widget *changes* its representation based on the number of channels. In case a device has *multiple channels*, the widget offers a *viewport* e.g a floating window over the *gird* that contains all the channels.
+
+To visualize the channels you desire, it’s suggested to move the *viewport* using scrollbars or to *undock* the widget and open it expanded.
+
+![Channels overview](../../../assets/guide/image31.png)
+
+Each channel is represented with a *box*
+
+Let’s understand what info are provided. Such representation provides useful information about the ***channel status***, (more on this in [Multiple channels controls](/guide/dockable-widgets/#multiple-channels-controls)) represented by the label at the bottom left corner <Badge text="E" variant="success" size="small" />. This particular label *E* specifies an expanded channel (i.e., a channel visible in the main plot). In the upper right corner, the colored dot ![icon](../../../assets/guide/image33.png) indicates the channel color within the central plot - the *trace* in the central plot. In the upper left you can find the badge with *channel number* ![icon](../../../assets/guide/image34.png) .
+
+In this widget you can select channels in two ways: ***click based*** or ***button based***.
+
+**Click** based:
+
+- Click on a single box to *select a channel.*
+- Holding ***CTRL*** allows to *add* channels to selection pressing *mouse left click.* Instead pressing *right mouse click* removes the channel from selection.
+
+**Button** based:
+
+- **ALL**: all available channels are selected.
+- **NONE:** removes all channel from selection.
+- **INVERT:** selects the channel *not currently selected – and those already selected become unselected.*
+
+![Channels overview](../../../assets/guide/image35.png)
+
+The *selection* result respect to the total channels is always visible in the lower part of the widget:\
+The **Multiple channels controls** widget should be used in combination with this overview widget to tune/modify the channels status – modifications are applied only to *selected channels*.
+
+## Multiple channels controls
+
+![Multiple channels controls](../../../assets/guide/image36.png)
+
+<p class="figure-caption">Figure 24—Multiple channel controls & Overview – same application status.</p>
+
+The ***Multiple Channel controls** panel* provides functionalities to manage the *channels selected* though the ***Channels Overview***.
+
+:::note
+All the controls/buttons in the *Multiple channel’s controls widget* operate on all channels selected in the *Channels overview*.
+:::
+
+In order to inform you about how many channels over the total are selected, this piece of information is reported in both widgets. We are going to explore *Multiple Channel* widget taking a look on how the interaction with the *Channel Overview*.
+
+**TOP** part of the widget, as mentioned, there is the channel selection counter.
+
+**CENTRAL** part, you can find some set of options, grouped in section by functionality.
+
+**LOWER** part, the footer, contains the ***summary*** of the statuses.
+
+The features we are going to see, have the *manual* or *automatic* mode: you can choose what’s best for your needing. The manual mode operates on the channel selected with *ON/OFF* buttons. No default action is performed if a channel is either removed or added to the current set of *selected channels.*
+
+In *AUTO* mode, the feature is applied on the channel selection. Each feature has it’s own *default* behavior – in most cases having the automatic mode enabled means to *automatically* activate a feature. In few cases the *default* policy is to keep a feature *off* rather than *on.* This is the case for Stimulus; detailed explanation can be found in the appropriate section.
+
+### Expand trace
+
+Pressing the **ON** button will make the selected traces visible in the central plot and append the badge <Badge text="E" variant="success" size="small" /> to their labels in the **Channels Overview.** Pressing the **OFF** button will remove the plots from the central plot. In the ***AUTO*** mode, the selected channels are automatically expanded. When automatic mode is enabled, in not possible to use manual controls – in case you’d like to *hide a channel trace,* switch *off* the automatic mode, select the interested channel and press *OFF.* The other channels will be kept expanded.
+
+### Plot detail
+
+Enables or disabled the detailed plot visualization: it occurs by opening up a dedicated widget with the trace of the specific channel. When enabled, the <Badge text="P" variant="tip" size="small" /> badge is visible in the *Channel Overview.*
+
+:::note
+In case the status for the selected channels is mixed, each feature such as *Plot Detail* will show the number of channels with feature ON and OFF among the selected ones.
+
+***In the Fig. above only 2 out of 3 channels have the Plot visualization ON.***
+:::
+
+### Stimulus
+
+The feature is represented by the badge <Badge text="X" variant="danger" size="small" /> and its default behavior is different: the badge is showed only when the feature is *OFF*. This is due to the fact that is relevant when the feature is OFF rather than when it is ON.
+
+### Offset correction
+
+Both the current and the voltage offset of a device can be corrected by using the **Offset correction** controls. This control comes with a basic and an expert version. You can switch between them using the deidicated button.
+
+### Basic
+
+![Basic](../../../assets/guide/image40.png)
+
+<p class="figure-caption">Figure 25—Offset correction wizard.</p>
+
+The basic version works as a wizard: it calls, in a specific order, the same controls that are available in the expert version (described in the next paragraphs).
+
+<Steps>
+
+1. Press the **start** button.
+
+2. Follow the instructions that pop up, in order: they guide you through the recalibration of the current and the voltage offset.
+
+3. Check the results in the [Measurements overview](#measurements-overview) widget.
+
+   ![Basic](../../../assets/guide/image41.png)
+
+   <p class="figure-caption">Figure 26—Offset correction result in Measurements.</p>
+
+</Steps>
+
+### Expert (Offset recalibration)
+
+![Expert (Offset recalibration)](../../../assets/guide/image42.png)
+
+<p class="figure-caption">Figure 27—Offset correction expert mode.</p>
+
+:::caution[Open circuit required]
+This procedure has to be performed in open circuit, i.e. with no load connected to the amplifier’s input. The offset recalibration estimates the current offset and subtracts it, so that the current in open circuit is as close to 0 as possible.
+:::
+
+<Steps>
+
+1. Select the channels to recalibrate in the **Channels overview**.
+
+2. Press **ON**: the offset recalibration starts on the selected channels and the <Badge text="C" variant="note" size="small" /> badge is appended to their labels in the **Channels overview**.
+
+3. Wait for the procedure to stop by itself, or interrupt it with **OFF**.
+
+4. If needed, view and fine-tune the corrected offsets in [Single channel controls](#offset-recalibration).
+
+</Steps>
+
+The **RESET** button discards the corrected offsets.
+
+### Expert (Liquid junction compensation)
+
+:::caution[Resistive load required]
+This procedure has to be performed with a resistive load connected to the amplifier’s input. The liquid junction compensation modifies the voltage applied to the DUT in order to compensate for electrode voltage offset. This way, when the user applies 0 V the actual potential applied on the DUT is tuned to compensate for the electrode potential, so that the net current flowing is as close to 0 as possible.
+:::
+
+<Steps>
+
+1. Select the channels to compensate in the **Channels overview**.
+
+2. Press **ON**: the liquid junction compensation starts on the selected channels and the <Badge text="J" variant="note" size="small" /> badge is appended to their labels in the **Channels overview**.
+
+3. Wait for the procedure to stop by itself, or interrupt it with **OFF**.
+
+4. If needed, view and fine-tune the compensated voltages in [Single channel controls](#liquid-junction-compensation).
+
+</Steps>
+
+The **RESET** button discards the compensated voltages.
+
+### Status summary
+
+Consider the lower part of the Multiple channel contols widget – the footer. It contains a *summary* of statuses in which ***all channels*** are taken into account. From the *Fig.25* we can see:
+
+- <Badge text="E" variant="success" size="small" /> **Expand trace**: monitors the status for the *expand* feature. In the example, *AUTO* means that all the cannels follow the default *expanding policy ie. All channel expanded.*
+
+- <Badge text="P" variant="tip" size="small" /> **Plot detail**: monitors how many channel traces specific widgets are opened.
+- <Badge text="O" variant="default" size="small" class="badge-neutral" /> **Channel Input**: monitors how many channels have this feature ON. Some devices may not have such feature. In the example ***N/A*** declares it *not available for the current device.* Remember that having this feature ON does not mean that those channels will display the badge: the badge is showed when the feature is OFF.
+- <Badge text="X" variant="danger" size="small" /> **Stimulus:** monitors how many channels have this feature ON. Remember that having this feature ON does not mean that those channels will display the badge: the badge is showed when the feature is OFF.
+
+## Single channel controls
+
+![Single channel controls](../../../assets/guide/image47.png)
+
+<p class="figure-caption">Figure 28—Single channel controls</p>
+
+This widget provides information about the current status of the device and lets the user apply a certain degree of control on the specified channels.
+
+### Holding stimulus
+
+By selecting **Holding stimulus** the user will be able to apply a specific voltage to each channel independently. Such voltage is added on top of the selected voltage protocol. The **Set all channels** button and the corresponding spinbox, can be used to set all the voltages at once. The voltages will be applied when the **Apply** button is pressed or **RETURN / ENTER** is pressed on the keyboard.
+
+### Offset recalibration
+
+The **Offset recalibration** displays the exact current that has been corrected to recalibrate the offset. Such value can be manually tuned, in case the value automatically returned by the recalibration algorithm was not satisfying.
+
+### Liquid junction compensation
+
+The **Liquid junction compensation** gives the exact voltage that has been applied to compensate for the electrodes. Differently from the **Holding stimulus**, the value applied with this control is not reflected in the acquired voltage trace, since this control acts as a recalibration of the voltage offset.
+
+Other options could be available (e.g. Stimulus half) for certain device families, and are grayed out for devices that do not support such features.
+
+## Device controls
+
+![Device controls](../../../assets/guide/image48.png)
+
+<p class="figure-caption">Figure 29—Device controls.</p>
+
+This widget is used to control various device global settings. Different devices will have different options. Unsupported controls for a device are not enabled.
+
+### Sampling rate and Downsampling ratio
+
+The sampling period of the device can be modified via the **Sampling rate** and **Downsampling ratio** controls. Both of these controls do basically the same two things, that is:
+
+- Apply a low pass anti-aliasing filter with cutoff frequency equal to SR/4 where SR is the final sampling rate
+- Decimate the data in order to get the desired sampling rate
+
+With these two controls combined, the final sampling rate equals the **Sampling rate** control divided by the **Downsampling ratio**. The main difference between the two is that the **Sampling rate** control sets the sampling period of the device, so reducing this value actually reduces the amount of data per time unit received by the computer and the computational resources required to process the data. On the other hand, the **Downsampling ratio** is a software feature, so even if the ratio is increased the computer still receives the same amount of data, so the computational resources do not benefit much from a reduction of the sampling period obtained this way.
+
+**The resulting sampling** rate is provided in the bottom part of the widget as *final sampling rate.*
+
+### Digital Filter
+
+The digital filter allows the user to enable a simple 1st order IIR digital filter.
+
+The filter type can be either low pass or high pass, and the cutoff frequency can be set between 1Hz and SR/4.
+
+When the downsampling ratio is activated (*toggle is on – value is greater than 1*), the digital filter works also as anti aliasing filter for the decimation, so its behavior changes in the following ways:
+
+- The filter is always active
+- The filter is always low pass
+- The cutoff frequency range goes from *1Hz to SR/(4\*downsampling ratio)*
+
+## Measurements overview
+
+![Measurements overview](../../../assets/guide/image49.png)
+
+<p class="figure-caption">Figure 30—Measurements</p>
+
+The **Measurement Overview** gives a brief summary of the most relevant acquisition figures, such as the mean current or the RMS noise.
+
+Please notice that the conductivity is estimated by simply dividing the mean current by the mean voltage, so if the offsets are not properly corrected the value might not be reliable. In order to get better results the I/V graph can be used.
+
+The information in the table can be exported in a CSV file by clicking the **export** button.\
+The table Is a *copyable* table so selected values (*blue highlighted in fig.30)* can be copied with the explicit **copy** button or using CTRL + C.
+
+## Compensation controls
+
+This widget is only available for **Patch Clamp devices.**
+
+It enables the user to compensate for stray components, such as pipette or membrane capacitance, in a patch clamp experiment.
+
+The various compensations can be enabled by clicking the corresponding tickbox, while the values must be entered in the corresponding numeric fields. The changes take place all at once when the Apply button is clicked.
+
+Changes made in the first row (Ch: All) are applied to all channels.
+
+:::danger[Screenshot missing]
+Screenshot to be added.
+:::
+
+## Auto Declogger
+
+![Auto Declogger](../../../assets/guide/image50.png)
+
+<p class="figure-caption">Figure 31—Auto Declogger.</p>
+
+The *Auto declogger* is meant for nanopore experiments.
+
+To start the auto declogging just click on the activate toggle.
+
+**Algorithm**
+
+The first parameter indicates the absolute value of the **current** used as a **threshold**: whenever the current goes under this threshold (the nanopore gets clogged) a timer starts.
+
+If the current stays under the threshold for at least **n** ms where **n** is the **Time below threshold**, the stimulus, specified in the **Declogging stimulus**, is applied for **m** ms where **m** is the **Declogging time**.
+
+The algorithm will continue to work until the auto declogging is active.

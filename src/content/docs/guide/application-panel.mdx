@@ -1,0 +1,130 @@
+---
+title: "Application panel"
+description: "When the device connection is successful, the application closes the splash screen – the device selection screen, and opens the default GUI, which contains a…"
+sidebar:
+  order: 3
+---
+
+import zoomVideo from '../../../assets/guide/rectangular-zoom-video.mp4';
+import zoomPoster from '../../../assets/guide/rectangular-zoom-poster.jpg';
+
+When the *device connection* is successful, the application closes the splash screen – the device selection screen, and opens the default **GUI**, which contains all the panels (widgets) to manage the device and compute analysis.
+
+![](../../../assets/guide/image8.png)
+
+<p class="figure-caption">Figure 5— Application main window.</p>
+
+The GUI is organized in multiple widgets all embedded in a single window; however single widgets can be removed from the main window and split in different windows to be placed where preferred on the screen. Click on the View menu to select which widgets should be shown or hidden.
+
+![](../../../assets/guide/image9.png)
+
+<p class="figure-caption">Figure 6— View menu</p>
+
+In the following sections, there is the interface breakdown. Each panel/widget is described both in terms of functionality and usability. Before moving on, in the next short section there is a highlight of the main characteristics of the interface, so it is easier to look for details in the specific sections.
+
+## GUI Characteristics
+
+The main window is organized in *widgets* – each single widget tackles a piece of functionality but in most of the cases, to accomplish a certain task, you must interact with *multiple widgets.*
+
+### Menus
+
+![Menus](../../../assets/guide/image10.png)
+
+<p class="figure-caption">Figure 7— Menu toolbar.</p>
+
+The main window *topbar* contains the menu sections for the general application settings.
+
+[View](/guide/dockable-widgets/): contains settings to show/hide panels and to rearrange floating widgets.
+
+[Recording](/guide/central-widgets/#recording-widget): allows to modify advanced recording settings for GapFree analysis.
+
+[Preferences](/guide/application-panel/#preferences): provides settings for plot (traces) colors, app theme selection and other general customizations.
+
+Advanced: enables the Firmware Upgrade & Hardware Reset
+
+Question mark: provide menus for contacting assistance, consult device information and visualize the release notes.
+
+## Zoom and offset
+
+You can *zoom vertically* using ***CTRL + Mouse wheel*** and *horizontally* with ***SHIFT + Mouse wheel.***\
+The offset can be modified using *the mouse scroll wheel*. The ***CTRL + Mouse wheel*** and wheel control change the *scale* and the *offset* respectively of the current plot if the mouse cursor is on the left half of the plot. Conversely, the voltage plot is controlled if the cursor is on the right half of the plot.
+
+## Rectangular zoom
+
+<video
+  src={zoomVideo}
+  poster={zoomPoster.src}
+  autoplay
+  loop
+  muted
+  playsinline
+  aria-label="Rectangular zoom"
+></video>
+
+<p class="figure-caption">Figure 8— Rectangular zoom.</p>
+
+It is also possible to select a rectangular area to zoom manually. Simply left click in one corner of the rectangular area you want to zoom, drag the mouse cursor to the opposite corner of the area and finally release the left button of the mouse.
+
+In order to ***zoom only along the x-axis or y-axis*** draw a thin rectangle, elongated along the horizontal or vertical axes, respectively. When done properly, the rectangle will become a horizontal or vertical line.
+
+![Rectangular zoom](../../../assets/guide/image12.png)
+
+<p class="figure-caption">Figure 9— Vertical zoom.</p>
+
+**PREVIOUS ZOOM**: To go back to the **previous zoom** setting, **right click** anywhere within the plot areas.
+
+**RESET ZOOM**: To **reset the zoom** level to the default one for the specified current/voltage range, perform a **double right click.**
+
+![Rectangular zoom](../../../assets/guide/image13.png)
+
+<p class="figure-caption">Figure 10— Auto Zoom effect on plot.</p>
+
+Most plots have also an ***auto zoom*** button ![icon-xl](../../../assets/guide/image14.png)that tries to figure out the best visualization for the data currently acquired.
+
+## Preferences
+
+![Preferences](../../../assets/guide/image15.png)
+
+<p class="figure-caption">Figure 11— Plots menu.</p>
+
+**Plot**: In order to change the color of specific traces, select ***Plot*** from the *Preferences* menu.
+
+**Export table header**: when checked, this option enables the table headers to be exported when items from a table are copied. In large table you might be interested to copy only few sparse data cells; in order to better understand those values, you can enable this feature. In case of exporting a full table, you may disable it. This feature works with *[copyable tables](/guide/application-panel/#copyable-tables).*
+
+**Theme:** the application supports multiple themes with *live theme switch.* By default, application comes with a *light and dark* theme. You can choose the theme by navigating to the ***theme*** submenu.
+
+## Expandable views
+
+![Expandable views](../../../assets/guide/image16.png)
+
+<p class="figure-caption">Figure 12— Expanding/hiding menu.</p>
+
+Most of the widgets in the central part of the application will display three dots. By dragging them left or right, you can modify the amount of space taken from a plot and the other controls. To maximize the plot visibility, just move the dots all the way to the right: the other commands will disappear leaving you only with the plot. To make the controls appear again, just move the three dots to the left until they pop up.
+
+## Copyable tables
+
+![Copyable tables](../../../assets/guide/image17.png)
+
+<p class="figure-caption">Figure 13— Table row/cell selection</p>
+
+The content of tables can be copied by pressing the ![icon-xl](../../../assets/guide/image18.png) button or by selecting the desired cells and clicking **CTRL + C**. The copied content can then be pasted in other programs, such as spreadsheets or text editors, by using the shortcut **CTRL + V** or the **paste** command from the contextual menu.
+
+## Notification center
+
+![Notification center](../../../assets/guide/image19.png)
+
+<p class="figure-caption">Figure 14— Notification center</p>
+
+Application provides in app notifications; those messages provide you relevant info about the running status. Notification center is visible on the top-right corner window.
+
+Notification is classified in three different severities:
+
+- **INFO:** Identified by the blue color, provides general useful info and hints
+- **WARNING:** Notifies about relevant working aspects user should not ignore.
+- **CRITICAL:** Occurs in case of errors.
+
+In the Notification center you can *mark all as read,* view the *unread* notifications only or take a look to the *all* notifications.
+
+:::note[Notification persistence]
+Notifications do not survive an application restart. They are meant to provide insights only from the current session.
+:::
