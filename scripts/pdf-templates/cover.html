@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- PDF cover (layout of the Word template "2026 Template Guide Elements").
+     Placeholders in double braces are filled in by scripts/pdf.mjs:
+     values from pdf.config.json, plus "version" (package.json) and "date" (current month). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    background: {{style.background}}; color: {{style.text}};
+    font-family: {{style.font}};
+  }
+  .logo { position: absolute; left: 33mm; top: 42mm; width: 47mm; }
+  h1 { position: absolute; left: 33mm; top: 70mm; margin: 0; font-size: 38pt; font-weight: 700; letter-spacing: 0.5pt; }
+  .tagline { position: absolute; left: 33mm; top: 89mm; margin: 0; font-size: 10.5pt; font-style: italic; }
+  .info { position: absolute; right: 33mm; top: 211mm; margin: 0; text-align: right; font-size: 9pt; line-height: 1.55; }
+  .info strong { font-size: 9.5pt; }
+  .sep { margin: 0 0.6em; }
+</style>
+</head>
+<body>
+  <img class="logo" src="{{logo}}" alt="{{company.name}}">
+  <h1>{{product.name}}</h1>
+  <p class="tagline">{{product.tagline}}</p>
+  <p class="info">
+    {{company.name}}<span class="sep">|</span>{{company.address}}<br>
+    {{company.email}}<span class="sep">|</span>{{company.website}}<br>
+    <strong>Version {{version}}<span class="sep">|</span>{{date}}</strong>
+  </p>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Publishes the docs on GitHub Pages at each push on main.
+# Publishes the docs (site + PDF) on GitHub Pages at each push on main.
 name: Deploy docs
 
 on:
@@ -19,7 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-node@v5
@@ -27,8 +27,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3   # packs dist/ for Pages
+      # fonts and Chromium for the PDF of the "Download PDF" button
+      - name: Install fonts and Chromium for the PDF
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-crosextra-carlito   # metric-compatible with Calibri
+          npx playwright install --with-deps chromium
+      # site + PDF in dist/ (same command used locally)
+      - run: npm run build:full
+      - uses: actions/upload-pages-artifact@v4   # packs dist/ for Pages
         with:
           path: dist
 
@@ -40,4 +47,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

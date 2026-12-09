@@ -14,16 +14,29 @@ hero:
       icon: document
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Get started
 
 <CardGrid>
-  <Card title="Common features" icon="setting">
-    Zoom, visualization options and the basics shared by every widget. [Open →](/guide/common-features/)
-  </Card>
-  <Card title="Central widgets" icon="laptop">
-    Gapfree and Episodic views, recordings and scripts. [Open →](/guide/central-widgets/)
-  </Card>
-  <Card title="The ? menu" icon="information">
-    About, device info, support and release notes. [Open →](/guide/the-menu/)
-  </Card>
+  <LinkCard title="Introduction" description="Intended use and system requirements." href="/guide/introduction/" />
+  <LinkCard title="Startup" description="Launch EMCR, select your device and connect." href="/guide/startup/" />
+</CardGrid>
+
+## Using EMCR
+
+<CardGrid>
+  <LinkCard title="Application panel" description="Window layout, zoom, tables and notifications." href="/guide/application-panel/" />
+  <LinkCard title="Central widgets" description="Gapfree and Episodic views, recordings and scripts." href="/guide/central-widgets/" />
+  <LinkCard title="Dockable widgets" description="Channel selection, offset correction, compensation and measurements." href="/guide/dockable-widgets/" />
+  <LinkCard title="The ? menu" description="About, device info, support and release notes." href="/guide/the-menu/" />
+</CardGrid>
+
+## Reference and support
+
+<CardGrid>
+  <LinkCard title="Notes on performance" description="Tips to keep acquisition and visualization smooth." href="/guide/notes-on-performance/" />
+  <LinkCard title="Appendix A: Elements HDF5" description="Structure of the recorded HDF5 files." href="/guide/appendix-a-elements-hdf5/" />
+  <LinkCard title="FAQ / Troubleshooting" description="Common problems and how to solve them." href="/guide/faq-troubleshooting/" />
+  <LinkCard title="Contacts & Support" description="How to reach the Elements support team." href="/guide/contacts-support/" />
 </CardGrid>

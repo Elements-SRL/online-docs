@@ -17,8 +17,10 @@ permissions:
 jobs:
   pdf:
     runs-on: ubuntu-latest
+    outputs:
+      file: ${{ steps.name.outputs.file }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false   # the token is not left on disk for the next steps
       - uses: actions/setup-node@v5
@@ -26,13 +28,29 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium   # downloads Chromium on the runner (this job only)
+      - name: Install fonts and Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-crosextra-carlito   # metric-compatible with Calibri
+          npx playwright install --with-deps chromium        # downloads Chromium on the runner (this job only)
+      # the cover shows the version in package.json: on a tag (e.g. v1.2.0) they must match
+      - name: Check that the tag matches package.json
+        if: github.ref_type == 'tag'
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $VERSION in package.json"
+            exit 1
+          fi
+      - name: Read the PDF file name from pdf.config.json
+        id: name
+        run: echo "file=$(node -p "require('./pdf.config.json').fileName")" >> "$GITHUB_OUTPUT"
       - run: npm run build
-      - run: npm run pdf -- EMCR-User-Guide.pdf
+      - run: npm run pdf -- "${{ steps.name.outputs.file }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: EMCR-User-Guide
-          path: EMCR-User-Guide.pdf
+          name: pdf
+          path: ${{ steps.name.outputs.file }}
           if-no-files-found: error
 
   release:
@@ -45,16 +63,17 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: EMCR-User-Guide
+          name: pdf
       # GitHub CLI (preinstalled on the runner) instead of a third-party action
       - name: Attach PDF to the Release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
+          FILE: ${{ needs.pdf.outputs.file }}
         run: |
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" EMCR-User-Guide.pdf --clobber
+            gh release upload "$TAG" "$FILE" --clobber
           else
-            gh release create "$TAG" EMCR-User-Guide.pdf --title "$TAG" --generate-notes
+            gh release create "$TAG" "$FILE" --title "$TAG" --generate-notes
           fi

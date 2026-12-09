@@ -1,0 +1,29 @@
+{
+  "fileName": "EMCR-User-Guide.pdf",
+  "product": {
+    "name": "EMCR",
+    "tagline": "Software interface for current amplifiers"
+  },
+  "company": {
+    "name": "Elements S.r.l.",
+    "shortName": "elements",
+    "address": "Viale Europa 596 – 47521 Cesena (FC) – Italy",
+    "email": "info@elements-ic.com",
+    "website": "www.elements-ic.com"
+  },
+  "style": {
+    "background": "#124522",
+    "text": "#ffffff",
+    "accent": "#124522",
+    "font": "Calibri, Carlito, 'Segoe UI', sans-serif",
+    "logo": "scripts/pdf-templates/elements-logo-mono-white.png",
+    "headerLogo": "src/assets/brand/elements-logo.png"
+  },
+  "dateLocale": "en-GB",
+  "pageMargins": {
+    "top": "30mm",
+    "bottom": "25mm",
+    "left": "25mm",
+    "right": "25mm"
+  }
+}

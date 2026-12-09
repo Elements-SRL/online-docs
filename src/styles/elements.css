@@ -152,7 +152,13 @@ header.header { border-bottom: 2px solid var(--sl-color-accent); }
 .sl-markdown-content .sl-badge { vertical-align: middle; }
 
 @media print {
-  header.header { border-bottom-color: var(--el-green); }
+  /* the PDF has its own header and footer (scripts/pdf-templates/page.html) */
+  header.header { display: none; }
+  /* keep images and their caption on the same page */
+  .sl-markdown-content :is(img, video) { break-inside: avoid; }
+  .sl-markdown-content p:has(> img:only-child),
+  .sl-markdown-content p:has(> video) { break-after: avoid; }
+  .sl-markdown-content .figure-caption { break-before: avoid; }
 }
 
 /* Badge "O" (channel input): Sarlight do not have a gray badge by default */

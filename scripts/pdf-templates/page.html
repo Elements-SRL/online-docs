@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Header and footer of the content pages (layout of the Word template "2026 Template Guide Elements").
+     The part between the "sheet" comments is repeated once per page by scripts/pdf.mjs
+     and printed on a transparent A4 page, then laid over the chapter page.
+     Placeholders in double braces: values from pdf.config.json, plus "page" (page number)
+     and "pages" (total pages). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; }
+  body { font-family: {{style.font}}; color: {{style.accent}}; }
+  .sheet { position: relative; width: 210mm; height: 297mm; page-break-after: always; overflow: hidden; }
+  .sheet:last-child { page-break-after: auto; }
+  header {
+    position: absolute; left: 25mm; right: 25mm; top: 11mm; height: 11mm;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-bottom: 0.4pt solid #7f7f7f; padding-bottom: 1.5mm; font-size: 11pt;
+  }
+  header img { height: 9.5mm; }
+  footer {
+    position: absolute; left: 25mm; right: 25mm; top: 279mm;
+    display: flex; justify-content: space-between;
+    border-top: 0.4pt solid #d9d9d9; padding-top: 2mm; font-size: 9.5pt;
+  }
+  .sep { margin: 0 0.5em; color: #272727; }
+</style>
+</head>
+<body>
+<!-- sheet -->
+  <section class="sheet">
+    <header>
+      <span><strong>{{company.shortName}}</strong><span class="sep">|</span>{{product.name}}</span>
+      <img src="{{headerLogo}}" alt="{{company.name}}">
+    </header>
+    <footer>
+      <span>{{company.name}}<span class="sep">|</span>{{company.website}}</span>
+      <span>Page {{page}}</span>
+    </footer>
+  </section>
+<!-- /sheet -->
+</body>
+</html>

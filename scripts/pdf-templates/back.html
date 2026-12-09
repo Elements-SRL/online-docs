@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- PDF back cover (layout of the Word template "2026 Template Guide Elements").
+     Placeholders in double braces are filled in by scripts/pdf.mjs from pdf.config.json. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; }
+  body {
+    width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    background: {{style.background}}; color: {{style.text}};
+    font-family: {{style.font}};
+  }
+  .logo { position: absolute; left: 50%; top: 108mm; width: 89mm; transform: translateX(-50%); }
+  .info { position: absolute; left: 0; right: 0; top: 226mm; margin: 0; text-align: center; font-size: 9pt; line-height: 1.55; }
+  .sep { margin: 0 0.6em; }
+</style>
+</head>
+<body>
+  <img class="logo" src="{{logo}}" alt="{{company.name}}">
+  <p class="info">
+    <strong>{{company.name}}</strong><br>
+    {{company.address}}<br>
+    {{company.email}}<span class="sep">|</span>{{company.website}}
+  </p>
+</body>
+</html>
